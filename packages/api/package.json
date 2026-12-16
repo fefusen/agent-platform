@@ -1,0 +1,22 @@
+{
+  "name": "@agent-platform/api",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@agent-platform/auth": "workspace:*",
+    "@agent-platform/db": "workspace:*",
+    "@trpc/client": "catalog:",
+    "@trpc/server": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@agent-platform/config": "workspace:*",
+    "typescript": "^6.0.3"
+  }
+}
