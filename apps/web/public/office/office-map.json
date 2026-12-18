@@ -1,0 +1,141 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "orientation": "isometric",
+  "renderorder": "right-down",
+  "width": 8,
+  "height": 8,
+  "tilewidth": 64,
+  "tileheight": 32,
+  "infinite": false,
+  "tilesets": [
+    {
+      "firstgid": 1,
+      "name": "office-tiles",
+      "tilewidth": 64,
+      "tileheight": 32,
+      "tilecount": 2,
+      "columns": 2,
+      "image": "office-tiles.png",
+      "imagewidth": 128,
+      "imageheight": 32
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "name": "floor",
+      "type": "tilelayer",
+      "width": 8,
+      "height": 8,
+      "data": [
+        2, 2, 2, 2, 2, 2, 2, 2,
+        2, 1, 1, 1, 1, 1, 1, 2,
+        2, 1, 1, 1, 1, 1, 1, 2,
+        2, 1, 1, 1, 1, 1, 1, 2,
+        2, 1, 1, 1, 1, 1, 1, 2,
+        2, 1, 1, 1, 1, 1, 1, 2,
+        2, 1, 1, 1, 1, 1, 1, 2,
+        2, 2, 2, 2, 2, 2, 2, 2
+      ]
+    },
+    {
+      "id": 2,
+      "name": "objects",
+      "type": "objectgroup",
+      "objects": [
+        {
+          "id": 1,
+          "name": "Publisher Alice",
+          "type": "desk",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 32,
+          "properties": [
+            { "name": "gridX", "type": "int", "value": 1 },
+            { "name": "gridY", "type": "int", "value": 3 }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Publisher Bob",
+          "type": "desk",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 32,
+          "properties": [
+            { "name": "gridX", "type": "int", "value": 4 },
+            { "name": "gridY", "type": "int", "value": 1 }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Publisher Carol",
+          "type": "desk",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 32,
+          "properties": [
+            { "name": "gridX", "type": "int", "value": 7 },
+            { "name": "gridY", "type": "int", "value": 3 }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "Agent Nova",
+          "type": "agent",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 32,
+          "properties": [
+            { "name": "gridX", "type": "int", "value": 2 },
+            { "name": "gridY", "type": "int", "value": 2 }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "Agent Pixel",
+          "type": "agent",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 32,
+          "properties": [
+            { "name": "gridX", "type": "int", "value": 5 },
+            { "name": "gridY", "type": "int", "value": 2 }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "Agent Echo",
+          "type": "agent",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 32,
+          "properties": [
+            { "name": "gridX", "type": "int", "value": 3 },
+            { "name": "gridY", "type": "int", "value": 5 }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "Agent Orbit",
+          "type": "agent",
+          "x": 0,
+          "y": 0,
+          "width": 24,
+          "height": 32,
+          "properties": [
+            { "name": "gridX", "type": "int", "value": 6 },
+            { "name": "gridY", "type": "int", "value": 5 }
+          ]
+        }
+      ]
+    }
+  ]
+}

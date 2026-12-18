@@ -21,7 +21,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         </TRPCProvider>
         <ReactQueryDevtools />
       </QueryClientProvider>
-      <Toaster richColors />
+      <Toaster richColors position="top-center" />
     </ThemeProvider>
   );
 }

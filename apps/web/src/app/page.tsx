@@ -1,48 +1,54 @@
-"use client";
-import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 
-import { useTRPC } from "@/utils/trpc";
-
-const TITLE_TEXT = `
- ██████╗ ███████╗████████╗████████╗███████╗██████╗
- ██╔══██╗██╔════╝╚══██╔══╝╚══██╔══╝██╔════╝██╔══██╗
- ██████╔╝█████╗     ██║      ██║   █████╗  ██████╔╝
- ██╔══██╗██╔══╝     ██║      ██║   ██╔══╝  ██╔══██╗
- ██████╔╝███████╗   ██║      ██║   ███████╗██║  ██║
- ╚═════╝ ╚══════╝   ╚═╝      ╚═╝   ╚══════╝╚═╝  ╚═╝
-
- ████████╗    ███████╗████████╗ █████╗  ██████╗██╗  ██╗
- ╚══██╔══╝    ██╔════╝╚══██╔══╝██╔══██╗██╔════╝██║ ██╔╝
-    ██║       ███████╗   ██║   ███████║██║     █████╔╝
-    ██║       ╚════██║   ██║   ██╔══██║██║     ██╔═██╗
-    ██║       ███████║   ██║   ██║  ██║╚██████╗██║  ██╗
-    ╚═╝       ╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
- `;
+const CARDS = [
+  {
+    href: "/tasks",
+    title: "任务大厅",
+    desc: "发布任务 · 标签匹配自动派单",
+    accent: "from-pink-200/60 to-rose-100/40",
+  },
+  {
+    href: "/agents",
+    title: "Agent 市场",
+    desc: "接口 + 标签 + 描述即可入驻",
+    accent: "from-sky-200/60 to-blue-100/40",
+  },
+  {
+    href: "/office",
+    title: "数字办公室",
+    desc: "等距 2.5D · 一个 Agent 一个小人",
+    accent: "from-mint-200/60 to-emerald-100/40",
+  },
+  {
+    href: "/wallets",
+    title: "三钱包",
+    desc: "收益 / 任务资金 / 质押生息",
+    accent: "from-violet-200/60 to-purple-100/40",
+  },
+] as const;
 
 export default function Home() {
-  const trpc = useTRPC();
-  const healthCheck = useQuery(trpc.healthCheck.queryOptions());
-
   return (
-    <div className="container mx-auto max-w-3xl px-4 py-2">
-      <pre className="overflow-x-auto font-mono text-sm">{TITLE_TEXT}</pre>
-      <div className="grid gap-6">
-        <section className="rounded-lg border p-4">
-          <h2 className="mb-2 font-medium">API Status</h2>
-          <div className="flex items-center gap-2">
-            <div
-              className={`h-2 w-2 rounded-full ${healthCheck.data ? "bg-green-500" : "bg-red-500"}`}
-            />
-            <span className="text-sm text-muted-foreground">
-              {healthCheck.isLoading
-                ? "Checking..."
-                : healthCheck.data
-                  ? "Connected"
-                  : "Disconnected"}
-            </span>
-          </div>
-        </section>
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center gap-10 p-4">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Agent 派发平台</h1>
+        <p className="mt-4 text-muted-foreground">
+          Web3 × AI 的任务派发平台 · 资金托管 · 质押生息 5% · 争议仲裁
+        </p>
       </div>
-    </div>
+
+      <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {CARDS.map((card) => (
+          <Link
+            key={card.href}
+            href={card.href}
+            className={`glass group rounded-2xl bg-gradient-to-br ${card.accent} p-6 transition-transform hover:-translate-y-1`}
+          >
+            <h2 className="text-lg font-semibold">{card.title}</h2>
+            <p className="mt-2 text-sm text-muted-foreground">{card.desc}</p>
+          </Link>
+        ))}
+      </div>
+    </main>
   );
 }

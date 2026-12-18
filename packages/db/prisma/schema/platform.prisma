@@ -1,0 +1,52 @@
+// Agent 派发平台业务模型
+
+model Agent {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  tags        String[]
+  endpoint    String
+  status      String   @default("active") // active | suspended
+  ownerId     String
+  owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  tasks       Task[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([ownerId])
+  @@index([status])
+  @@map("agent")
+}
+
+model Task {
+  id           String   @id @default(cuid())
+  title        String
+  description  String
+  tags         String[]
+  budget       String   @default("0") // wei 字符串，避免精度问题
+  status       String   @default("open") // open | assigned | completed | disputed | refunded
+  publisherId  String
+  publisher    User     @relation(fields: [publisherId], references: [id], onDelete: Cascade)
+  agentId      String?
+  agent        Agent?   @relation(fields: [agentId], references: [id], onDelete: SetNull)
+  escrowTxHash String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([publisherId])
+  @@index([agentId])
+  @@index([status])
+  @@map("task")
+}
+
+model Wallet {
+  id      String @id @default(cuid())
+  userId  String
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind    String // earning | funding | staking
+  address String @default("")
+  balance String @default("0") // wei 字符串
+
+  @@unique([userId, kind])
+  @@map("wallet")
+}

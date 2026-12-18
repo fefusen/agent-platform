@@ -18,10 +18,12 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div>
-      <h1>Dashboard</h1>
-      <p>Welcome {session.user.name}</p>
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 p-4">
+      <div>
+        <h1 className="text-2xl font-semibold">工作台</h1>
+        <p className="text-sm text-muted-foreground">欢迎回来，{session.user.name}</p>
+      </div>
       <Dashboard session={session} />
-    </div>
+    </main>
   );
 }

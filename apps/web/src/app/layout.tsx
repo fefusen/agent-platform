@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import "../index.css";
+import BlobBackground from "@/components/blob-background";
 import Header from "@/components/header";
 import Providers from "@/components/providers";
 
@@ -29,7 +30,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Providers>
-          <div className="grid grid-rows-[auto_1fr] h-svh">
+          <BlobBackground />
+          <div className="relative z-10 grid h-svh grid-rows-[auto_1fr]">
             <Header />
             {children}
           </div>

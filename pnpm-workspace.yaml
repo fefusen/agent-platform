@@ -7,6 +7,12 @@ allowBuilds:
   "@prisma/client": true
   "@prisma/engines": true
   prisma: true
+  keccak: true
+  secp256k1: true
+  "@nomicfoundation/solidity-analyzer": true
+  "node-hid": true
+  "bufferutil": true
+  "utf-8-validate": true
 overrides:
   "@next/env": npm:@varlock/nextjs-integration@2.0.1
 catalog:
