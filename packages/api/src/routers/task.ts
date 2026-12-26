@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 
+import { executeAgent } from "../executor";
 import { protectedProcedure, publicProcedure, router } from "../index";
 
 /** Agent 标签需覆盖任务标签（agent.tags ⊇ task.tags）才可接单。 */
@@ -37,7 +38,7 @@ export const taskRouter = router({
       });
     }),
 
-  /** 标签匹配派单：找出标签覆盖任务标签的 Agent 并指派（取第一个）。 */
+  /** 标签匹配派单并执行：找出标签覆盖任务标签的 Agent，调用 LLM 产出结果，任务直接完成。 */
   dispatch: protectedProcedure
     .input(z.object({ taskId: z.string() }))
     .mutation(async ({ ctx, input }) => {
@@ -59,9 +60,21 @@ export const taskRouter = router({
         });
       }
 
+      let result: string;
+      try {
+        result = await executeAgent(ctx.llm, matched, {
+          title: task.title,
+          description: task.description,
+          tags: task.tags,
+        });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "执行失败";
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message });
+      }
+
       return ctx.db.task.update({
         where: { id: task.id },
-        data: { agentId: matched.id, status: "assigned" },
+        data: { agentId: matched.id, status: "completed", result },
         include: { agent: true },
       });
     }),

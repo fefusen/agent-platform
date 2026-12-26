@@ -98,6 +98,15 @@ export default function TasksPage() {
 									))}
 								</div>
 
+								{task.status === "completed" && task.result ? (
+									<div className="bg-muted/60 mt-3 rounded-xl p-3 text-sm">
+										<p className="text-muted-foreground mb-1 text-xs font-medium">
+											执行结果
+										</p>
+										<p className="whitespace-pre-wrap">{task.result}</p>
+									</div>
+								) : null}
+
 								<div className="mt-3 flex flex-wrap items-center justify-between gap-3">
 									<div className="text-sm">
 										<span className="text-muted-foreground font-mono text-xs">

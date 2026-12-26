@@ -1,8 +1,8 @@
 import type { Context as ApiContext } from "@agent-platform/api/context";
 import type { Context as HonoContext } from "hono";
 
-import { db } from "./services";
-import { auth } from "./services";
+import { ENV } from "./env.server";
+import { auth, db } from "./services";
 
 export type CreateContextOptions = {
   context: HonoContext;
@@ -15,6 +15,11 @@ export async function createContext({ context }: CreateContextOptions): Promise<
   return {
     db,
     session,
+    llm: {
+      apiKey: ENV.LLM_API_KEY,
+      baseUrl: ENV.LLM_BASE_URL,
+      model: ENV.LLM_MODEL,
+    },
   };
 }
 
